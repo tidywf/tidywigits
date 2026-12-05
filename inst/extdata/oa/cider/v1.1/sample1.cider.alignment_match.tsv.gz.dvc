@@ -1,0 +1,5 @@
+outs:
+- md5: 785efe35494aeb5fd77cd00b649956e4
+  size: 1299
+  hash: md5
+  path: sample1.cider.alignment_match.tsv.gz
