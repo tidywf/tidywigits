@@ -12,7 +12,7 @@
 #' (lf <- list.files(odir, pattern = paste0(tool, "_.*parquet"), full.names = FALSE))
 #' @testexamples
 #' rpn <- function(pat) names(nemo::read_parquet_grep(odir, lf, pat, first = TRUE))
-#' expect_equal(length(lf), 39)
+#' expect_equal(length(lf), 40)
 #' # fusion top-level is now v3 (latest): five_prime_vcf_id in, gene_start dropped
 #' fus <- rpn("^sample1_linx_fusions")
 #' expect_true(all(c("five_prime_vcf_id", "three_prime_vcf_id", "five_prime_coords",
@@ -28,7 +28,12 @@
 #' # driver.catalog latest gains reported_status
 #' expect_true("reported_status" %in% rpn("^sample1_somatic_linx_drivercatalog"))
 #' # new tables
-#' expect_true(all(c("cohort_frequency", "germline_fragments") %in% rpn("linx_disruption")))
+#' # germline disruption spans 2 versions: latest (inexact_homology_*), v1.25 (without)
+#' dis <- lapply(grep("linx_disruption", lf, value = TRUE),
+#'   function(f) names(arrow::read_parquet(file.path(odir, f))))
+#' expect_equal(length(dis), 2L)
+#' expect_true(all(vapply(dis, function(n) all(c("cohort_frequency", "germline_fragments") %in% n), logical(1))))
+#' expect_equal(sum(vapply(dis, function(n) "inexact_homology_start" %in% n, logical(1))), 1L)
 #' expect_true("chain_length" %in% rpn("linx_neoepitope"))
 #' drv <- nemo::read_parquet_grep(odir, lf, "^sample1_linx_drivers")
 #' expect_named(drv, c("input_id", "cluster_id", "gene", "event_type"))
