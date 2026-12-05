@@ -11,16 +11,23 @@
 #' obj$run(output_dir = odir, format = "parquet", input_id = id)
 #' (lf <- list.files(odir, pattern = paste0(tool, "_.*parquet"), full.names = FALSE))
 #' @testexamples
-#' expect_equal(length(lf), 18)
+#' expect_equal(length(lf), 20)
+#' # three summary versions (latest, v1.4.2, v1.5): pick each by its columns
 #' ssf <- grep("_bamtools_summarymain", lf, value = TRUE)
-#' ss <- arrow::read_parquet(file.path(odir, ssf[!grepl("_2_", ssf)][1]))
+#' ss_all <- lapply(file.path(odir, ssf), arrow::read_parquet)
+#' has <- function(col) vapply(ss_all, function(d) col %in% names(d), logical(1))
+#' ss <- ss_all[[which(has("off_target_reads"))]]
 #' expect_named(ss, c("input_id", "tot_region_bases", "tot_reads", "dup_reads", "dual_strand_reads",
 #'   "off_target_reads", "cov_mean", "cov_sd", "cov_median", "cov_mad", "lowmapq_pct", "dup_pct",
 #'   "unmapped_pct", "lowbaseq_pct", "overlap_read_pct", "cov_capped"))
 #' expect_equal(nrow(ss), 1L)
-#' ss_old <- nemo::read_parquet_grep(odir, lf, "_2_bamtools_summarymain")
-#' expect_true("unpaired_pct" %in% names(ss_old))
+#' # v1.4.2: UnpairedPercent, no OffTargetReads
+#' ss_old <- ss_all[[which(has("unpaired_pct"))]]
 #' expect_false("off_target_reads" %in% names(ss_old))
+#' # v1.5 (oncoanalyser v2.3.0): UnmappedPercent, no OffTargetReads
+#' ss_v15 <- ss_all[[which(has("unmapped_pct") & !has("off_target_reads"))]]
+#' expect_false("unpaired_pct" %in% names(ss_v15))
+#' expect_equal(nrow(ss_v15), 1L)
 #' # latest exon_coverage splits into per-exon stats + long perc-above-depth
 #' exons <- nemo::read_parquet_grep(odir, lf, "_bamtools_exoncvgmain", first = TRUE)
 #' expect_named(exons, c("input_id", "gene", "chrom", "start", "end", "exon", "dp_med", "dp_mean"))
