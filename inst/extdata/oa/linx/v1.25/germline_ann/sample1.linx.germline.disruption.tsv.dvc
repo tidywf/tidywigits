@@ -1,0 +1,5 @@
+outs:
+- md5: 04e02af9a311f096d656862ea39aa65f
+  size: 2682
+  hash: md5
+  path: sample1.linx.germline.disruption.tsv

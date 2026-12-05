@@ -91,16 +91,23 @@ tables:
         description: 'reference sequence'
         versions: ['v1.0.0']
   alignmatch:
-    description: 'Alignment matches (v3+; replaces blastn).'
+    description: 'Alignment matches (CIDER v1.1+; replaces blastn).'
     pattern: "\\.cider\\.alignment_match\\.tsv\\.gz$"
     glob: ["*.cider.alignment_match.tsv.gz"]
     ftype: 'tsv'
     columns:
+      # v1.1: cider v1.1 only (blastn-style columns, hmftools ce847aee2e, 2025-09-23);
+      #   latest layoutAlign*/cigar layout from cider v1.2 (6aa3ac363a, 2026-02-25)
       - raw: 'cdr3Seq'
         tidy: 'cdr3_seq'
         type: 'char'
         description: 'CDR3 nucleotide sequence'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
+      - raw: 'cdr3AA'
+        tidy: 'cdr3_aa'
+        type: 'char'
+        description: 'CDR3 aa sequence'
+        versions: ['v1.1']
       - raw: 'fullSeq'
         tidy: 'full_seq'
         type: 'char'
@@ -110,17 +117,32 @@ tables:
         tidy: 'match_type'
         type: 'char'
         description: 'match type'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'gene'
         tidy: 'gene'
         type: 'char'
         description: 'gene name'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'functionality'
         tidy: 'functionality'
         type: 'char'
         description: 'functionality'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
+      - raw: 'pIdent'
+        tidy: 'p_ident'
+        type: 'float'
+        description: 'percentage of identical positions'
+        versions: ['v1.1']
+      - raw: 'alignStart'
+        tidy: 'align_start'
+        type: 'float'
+        description: 'start of alignment in query'
+        versions: ['v1.1']
+      - raw: 'alignEnd'
+        tidy: 'align_end'
+        type: 'float'
+        description: 'end of alignment in query'
+        versions: ['v1.1']
       - raw: 'layoutAlignStart'
         tidy: 'layout_align_start'
         type: 'float'
@@ -135,7 +157,12 @@ tables:
         tidy: 'align_score'
         type: 'float'
         description: 'alignment score'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
+      - raw: 'refStrand'
+        tidy: 'ref_strand'
+        type: 'char'
+        description: 'reference strand'
+        versions: ['v1.1']
       - raw: 'refContig'
         tidy: 'ref_contig'
         type: 'char'
@@ -145,12 +172,17 @@ tables:
         tidy: 'ref_start'
         type: 'float'
         description: 'reference start'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'refEnd'
         tidy: 'ref_end'
         type: 'float'
         description: 'reference end'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
+      - raw: 'refContig'
+        tidy: 'ref_contig'
+        type: 'char'
+        description: 'reference contig'
+        versions: ['v1.1']
       - raw: 'strand'
         tidy: 'strand'
         type: 'char'
@@ -185,7 +217,7 @@ tables:
         tidy: 'query_seq'
         type: 'char'
         description: 'query sequence'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
   locusstats:
     description: 'Locus stats.'
     pattern: "\\.cider\\.locus_stats\\.tsv$"
@@ -228,26 +260,31 @@ tables:
     glob: ["*.cider.vdj.tsv.gz"]
     ftype: 'tsv'
     columns:
+      # v1.0.0: blastnStatus layout, cider v1.0.0-v1.0.4
+      # v1.1: cider v1.1 only; alignmentStatus + *GeneSupplementary from the BWA-MEM
+      #   switch (hmftools ce847aee2e, 2025-09-23)
+      # latest: *PIdentLen/IndelBases/ClipBases + SHMStatus, no dPIdent, from cider v1.2
+      #   (6aa3ac363a, 2026-02-25)
       - raw: 'cdr3Seq'
         tidy: 'cdr3_seq'
         type: 'char'
         description: 'CDR3 nucleotide sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'cdr3AA'
         tidy: 'cdr3_aa'
         type: 'char'
         description: 'CDR3 aa sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'locus'
         tidy: 'locus'
         type: 'char'
         description: 'Ig/TCR locus of the sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'filter'
         tidy: 'filter'
         type: 'char'
         description: 'PASS if viable CDR3 sequence or one or more filter reasons'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'blastnStatus'
         tidy: 'blastn_status'
         type: 'char'
@@ -257,152 +294,152 @@ tables:
         tidy: 'alignment_status'
         type: 'char'
         description: 'SKIPPED_ALIGNMENT, V_D_J, V_J, V_D, D_J, V_ONLY, D_ONLY, J_ONLY, NO_REARRANGEMENT, NO_VDJ_ALIGNMENT'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'minHighQualBaseReads'
         tidy: 'min_high_qual_base_reads'
         type: 'float'
         description: 'number of reads in the least supported base in the CDR3 region'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'assignedReads'
         tidy: 'assigned_reads'
         type: 'float'
         description: 'total reads assigned to candidate sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAlignedReads'
         tidy: 'v_aligned_reads'
         type: 'float'
         description: 'number of reads initially aligned to V gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAlignedReads'
         tidy: 'j_aligned_reads'
         type: 'float'
         description: 'number of reads initially aligned to J gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'inFrame'
         tidy: 'in_frame'
         type: 'char'
         description: 'CDR3 sequence is inframe'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'containsStop'
         tidy: 'contains_stop'
         type: 'char'
         description: 'CDR3 contains stop codon'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vType'
         tidy: 'v_type'
         type: 'char'
         description: '{IGKV;IGLV;IGHV;TRAV;TRBV;TRDV;TRGV}'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAnchorStart'
         tidy: 'v_anchor_start'
         type: 'float'
         description: 'position of V anchor start in nt sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAnchorEnd'
         tidy: 'v_anchor_end'
         type: 'float'
         description: 'position of V anchor end in nt sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAnchorSeq'
         tidy: 'v_anchor_seq'
         type: 'char'
         description: 'V anchor sequence in nt'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAnchorTemplateSeq'
         tidy: 'v_anchor_template_seq'
         type: 'char'
         description: 'best scoring V template anchor in nt'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAnchorAA'
         tidy: 'v_anchor_aa'
         type: 'char'
         description: 'V anchor sequence in AA'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAnchorTemplateAA'
         tidy: 'v_anchor_template_aa'
         type: 'char'
         description: 'best scoring V template Anchor in AA'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vMatchMethod'
         tidy: 'v_match_method'
         type: 'char'
         description: 'V match method'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vSimilarityScore'
         tidy: 'v_similarity_score'
         type: 'float'
         description: 'blosum similarity score for template anchor'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vNonSplitReads'
         tidy: 'v_non_split_reads'
         type: 'float'
         description: 'count of reads supporting sequence with at least 30 aligned bases either side of last base of conserved C'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jType'
         tidy: 'j_type'
         type: 'char'
         description: '{IGHJ;IGKJ;IGK-KDE,IGLJ;TRAJ;TRBJ;TRDJ;TRGJ}'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAnchorStart'
         tidy: 'j_anchor_start'
         type: 'float'
         description: 'position of J anchor start in nt sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAnchorEnd'
         tidy: 'j_anchor_end'
         type: 'float'
         description: 'position of J anchor end in nt sequence'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAnchorSeq'
         tidy: 'j_anchor_seq'
         type: 'char'
         description: 'J anchor sequence in nt'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAnchorTemplateSeq'
         tidy: 'j_anchor_template_seq'
         type: 'char'
         description: 'best scoring J template anchor in nt'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAnchorAA'
         tidy: 'j_anchor_aa'
         type: 'char'
         description: 'J anchor sequence in AA'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAnchorTemplateAA'
         tidy: 'j_anchor_template_aa'
         type: 'char'
         description: 'best scoring J template Anchor in AA'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jMatchMethod'
         tidy: 'j_match_method'
         type: 'char'
         description: 'J match method'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jSimilarityScore'
         tidy: 'j_similarity_score'
         type: 'float'
         description: 'Blosum62 similarity score for template anchor'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jNonSplitReads'
         tidy: 'j_non_split_reads'
         type: 'float'
         description: 'count of reads supporting sequence with at least 30 aligned bases either side of first base of conserved W/F'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vGene'
         tidy: 'v_gene'
         type: 'char'
         description: 'the V gene allele that this sequence is aligned to'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vGeneSupplementary'
         tidy: 'v_gene_supplementary'
         type: 'char'
         description: 'supplementary V gene alleles'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'vPIdent'
         tidy: 'v_pident'
         type: 'float'
         description: 'the align sequence % identity with the V gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vPIdentLen'
         tidy: 'v_pident_len'
         type: 'float'
@@ -427,52 +464,52 @@ tables:
         tidy: 'v_align_start'
         type: 'float'
         description: 'start of the alignment with the V gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vAlignEnd'
         tidy: 'v_align_end'
         type: 'float'
         description: 'end of the alignment with the V gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'dGene'
         tidy: 'd_gene'
         type: 'char'
         description: 'the D gene allele that this sequence is aligned to'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'dGeneSupplementary'
         tidy: 'd_gene_supplementary'
         type: 'char'
         description: 'supplementary D gene alleles'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'dPIdent'
         tidy: 'd_pident'
         type: 'float'
         description: 'the align sequence % identity with the D gene'
-        versions: ['v1.0.0']
+        versions: ['v1.0.0', 'v1.1']
       - raw: 'dAlignStart'
         tidy: 'd_align_start'
         type: 'float'
         description: 'start of the alignment with the D gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'dAlignEnd'
         tidy: 'd_align_end'
         type: 'float'
         description: 'end of the alignment with the D gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jGene'
         tidy: 'j_gene'
         type: 'char'
         description: 'the J gene allele that this sequence is aligned to'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jGeneSupplementary'
         tidy: 'j_gene_supplementary'
         type: 'char'
         description: 'supplementary J gene alleles'
-        versions: ['latest']
+        versions: ['v1.1', 'latest']
       - raw: 'jPIdent'
         tidy: 'j_pident'
         type: 'float'
         description: 'the align sequence % identity with the J gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jPIdentLen'
         tidy: 'j_pident_len'
         type: 'float'
@@ -492,34 +529,34 @@ tables:
         tidy: 'j_align_start'
         type: 'float'
         description: 'start of the alignment with the J gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jAlignEnd'
         tidy: 'j_align_end'
         type: 'float'
         description: 'end of the alignment with the J gene'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'vPrimerMatches'
         tidy: 'v_primer_matches'
         type: 'float'
         description: 'V primer matches'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'jPrimerMatches'
         tidy: 'j_primer_matches'
         type: 'float'
         description: 'J primer matches'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'layoutId'
         tidy: 'layout_id'
         type: 'char'
         description: 'layout ID'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'fullSeq'
         tidy: 'full_seq'
         type: 'char'
         description: 'full consensus sequence in nucleotides'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']
       - raw: 'support'
         tidy: 'support'
         type: 'char'
         description: 'counts of high quality base support at each nucleotide (radix-36 ASCII encoded)'
-        versions: ['v1.0.0', 'latest']
+        versions: ['v1.0.0', 'v1.1', 'latest']

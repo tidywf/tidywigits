@@ -5,51 +5,53 @@ tables:
     glob: ["*.virus.annotated.tsv"]
     ftype: 'tsv'
     columns:
+      # v1.4: virus-interpreter v1.2-v1.4; blacklisted added in v1.5
+      #   (hmftools 420a38a277, 2024-07-17)
       - raw: 'taxid'
         tidy: 'taxid'
         type: 'char'
         description: 'reference taxid of the virus that is called with VIRUSBreakend'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'name'
         tidy: 'name'
         type: 'char'
         description: 'name of the virus, matching with the taxid'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'qcStatus'
         tidy: 'qc_status'
         type: 'char'
         description: 'QC status as reported by VIRUSBreakend'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'integrations'
         tidy: 'integrations'
         type: 'float'
         description: 'number of detected integrations of this virus into the sample genome as reported by VIRUSBreakend'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'interpretation'
         tidy: 'interpretation'
         type: 'char'
         description: 'output of the interpretation step of Virus Interpreter'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'percentageCovered'
         tidy: 'percentage_covered'
         type: 'float'
         description: 'percentage of the viral reference sequence that has been covered in the tumor sample as reported by VIRUSBreakend'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'meanCoverage'
         tidy: 'mean_coverage'
         type: 'float'
         description: 'average coverage of the viral genome as reported by VIRUSBreakend'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'expectedClonalCoverage'
         tidy: 'expected_clonal_coverage'
         type: 'char'
         description: 'expected coverage assuming the virus is clonally integrated once in the tumor DNA'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'reported'
         tidy: 'reported'
         type: 'char'
         description: 'boolean indicating whether the detected viral presence is considered a driver'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']
       - raw: 'blacklisted'
         tidy: 'blacklisted'
         type: 'char'
@@ -59,4 +61,4 @@ tables:
         tidy: 'driver_likelihood'
         type: 'char'
         description: 'driver likelihood of the virus as annotated in the reporting db'
-        versions: ['latest']
+        versions: ['v1.4', 'latest']

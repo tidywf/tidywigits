@@ -1140,76 +1140,78 @@ tables:
     glob: ["*.linx.germline.disruption.tsv"]
     ftype: 'tsv'
     columns:
+      # v1.25: linx v1.23.2-v1.25; inexactHomologyStart/End added in v2.0
+      #   (hmftools 40d8a9a80a, 2024-09-23)
       - raw: 'svId'
         tidy: 'sv_id'
         type: 'char'
         description: 'ID of break junction'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'vcfId'
         tidy: 'vcf_id'
         type: 'char'
         description: 'VCF ID of the break junction'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'chromosomeStart'
         tidy: 'chromosome_start'
         type: 'char'
         description: 'chromosome start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'chromosomeEnd'
         tidy: 'chromosome_end'
         type: 'char'
         description: 'chromosome end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'positionStart'
         tidy: 'position_start'
         type: 'float'
         description: 'position start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'positionEnd'
         tidy: 'position_end'
         type: 'float'
         description: 'position end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'orientStart'
         tidy: 'orient_start'
         type: 'float'
         description: 'orient start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'orientEnd'
         tidy: 'orient_end'
         type: 'float'
         description: 'orient end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'type'
         tidy: 'type'
         type: 'char'
         description: 'type of breakend'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'filter'
         tidy: 'filter'
         type: 'char'
         description: 'filter'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'event'
         tidy: 'event'
         type: 'char'
         description: 'event'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'qualScore'
         tidy: 'qual_score'
         type: 'float'
         description: 'qual score'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'homologySequenceStart'
         tidy: 'homology_sequence_start'
         type: 'char'
         description: 'homology sequence start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'homologySequenceEnd'
         tidy: 'homology_sequence_end'
         type: 'char'
         description: 'homology sequence end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'inexactHomologyStart'
         tidy: 'inexact_homology_start'
         type: 'float'
@@ -1224,119 +1226,119 @@ tables:
         tidy: 'junction_cn'
         type: 'float'
         description: 'junction copy number'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'adjustedAFStart'
         tidy: 'adjusted_af_start'
         type: 'float'
         description: 'adjusted af start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'adjustedAFEnd'
         tidy: 'adjusted_af_end'
         type: 'float'
         description: 'adjusted af end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'adjustedCopyNumberStart'
         tidy: 'adjusted_copy_number_start'
         type: 'float'
         description: 'adjusted copy number start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'adjustedCopyNumberEnd'
         tidy: 'adjusted_copy_number_end'
         type: 'float'
         description: 'adjusted copy number end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'adjustedCopyNumberChangeStart'
         tidy: 'adjusted_copy_number_change_start'
         type: 'float'
         description: 'adjusted copy number change start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'adjustedCopyNumberChangeEnd'
         tidy: 'adjusted_copy_number_change_end'
         type: 'float'
         description: 'adjusted copy number change end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'germlineFragments'
         tidy: 'germline_fragments'
         type: 'float'
         description: 'germline fragments'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'germlineReferenceFragmentsStart'
         tidy: 'germline_reference_fragments_start'
         type: 'float'
         description: 'germline reference fragments start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'germlineReferenceFragmentsEnd'
         tidy: 'germline_reference_fragments_end'
         type: 'float'
         description: 'germline reference fragments end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'tumorFragments'
         tidy: 'tumor_fragments'
         type: 'float'
         description: 'tumor fragments'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'tumorReferenceFragmentsStart'
         tidy: 'tumor_reference_fragments_start'
         type: 'float'
         description: 'tumor reference fragments start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'tumorReferenceFragmentsEnd'
         tidy: 'tumor_reference_fragments_end'
         type: 'float'
         description: 'tumor reference fragments end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'insertSequence'
         tidy: 'insert_sequence'
         type: 'char'
         description: 'insert sequence'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'insertSequenceAlignments'
         tidy: 'insert_sequence_alignments'
         type: 'char'
         description: 'insert sequence alignments'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'insertSequenceRepeatClass'
         tidy: 'insert_sequence_repeat_class'
         type: 'char'
         description: 'insert sequence repeat class'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'insertSequenceRepeatType'
         tidy: 'insert_sequence_repeat_type'
         type: 'char'
         description: 'insert sequence repeat type'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'gene'
         tidy: 'gene'
         type: 'char'
         description: 'gene annotated'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'clusterId'
         tidy: 'cluster_id'
         type: 'char'
         description: 'unique ID for the cluster'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'clusterCount'
         tidy: 'cluster_count'
         type: 'float'
         description: 'number of break junctions in the cluster'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'resolvedType'
         tidy: 'resolved_type'
         type: 'char'
         description: 'resolved classification of the cluster'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'linkedByStart'
         tidy: 'linked_by_start'
         type: 'float'
         description: 'linked by start'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'linkedByEnd'
         tidy: 'linked_by_end'
         type: 'float'
         description: 'linked by end'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']
       - raw: 'cohortFrequency'
         tidy: 'cohort_frequency'
         type: 'float'
         description: 'cohort frequency'
-        versions: ['latest']
+        versions: ['v1.25', 'latest']

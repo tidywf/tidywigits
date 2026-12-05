@@ -1,0 +1,5 @@
+outs:
+- md5: d4dc3ed575f399afdf3edd9995c296e6
+  size: 672
+  hash: md5
+  path: sample1.bam_metric.summary.tsv

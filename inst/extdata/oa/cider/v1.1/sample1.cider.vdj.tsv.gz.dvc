@@ -1,0 +1,5 @@
+outs:
+- md5: d55e29cb080092411cae91dfc1f99cf2
+  size: 693
+  hash: md5
+  path: sample1.cider.vdj.tsv.gz
