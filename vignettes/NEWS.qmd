@@ -23,6 +23,22 @@ child1 <- system.file(
 
 ## dev
 
+## v0.2.4 (2026-12-05)
+
+Updates legacy output layouts found in oncoanalyser v1.0.0 and v2.3.0 runs that
+matched no schema version.
+
+- Bamtools `summary` `v1.5` (oncoanalyser v2.3.0): `UnmappedPercent`, no
+  `OffTargetReads` (added in BamTools v1.6).
+- Cider `alignmatch` and `vdj` `v1.1` (oncoanalyser v2.3.0): blastn-style
+  `alignment_match.tsv` columns; `vdj.tsv` with `alignmentStatus` and
+  `*GeneSupplementary` but still `dPIdent`, and no `*PIdentLen`/`SHMStatus`
+  (added in CIDER v1.2).
+- Linx germline `disruption` `v1.25` (oncoanalyser v1.0.0): no
+  `inexactHomologyStart`/`End` (added in LINX v2.0).
+- Virusinterpreter `annotated` `v1.4` (oncoanalyser v1.0.0, which ships v1.3):
+  no `blacklisted` (added in VirusInterpreter v1.5).
+
 ## v0.2.3 (2026-11-19)
 
 - Alignments `bqrtsv` (`*.redux.bqr.tsv`): fix raw column names to the
