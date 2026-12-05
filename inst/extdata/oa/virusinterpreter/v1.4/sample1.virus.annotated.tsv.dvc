@@ -1,0 +1,5 @@
+outs:
+- md5: 4fc6645da2d61c8f1f34bfe39e63e71f
+  size: 231
+  hash: md5
+  path: sample1.virus.annotated.tsv
