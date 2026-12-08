@@ -67,6 +67,7 @@ WIGITS_TOOLS <- list(
   lilac = Lilac,
   linx = Linx,
   neo = Neo,
+  nextflow = nemo::Nextflow,
   peach = Peach,
   purple = Purple,
   qsee = Qsee,
@@ -96,6 +97,7 @@ WIGITS_TOOL_COLOURS <- c(
   lilac = "#c8a2c8",
   linx = "#eab308", # gold (lynx eyes)
   neo = "#84cc16", # neon lime
+  nextflow = "#24b064", # nf-core apple green
   peach = "#ffb07c",
   purple = "#8e44ad",
   qsee = "#06b6d4", # cyan

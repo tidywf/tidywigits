@@ -1,7 +1,7 @@
 #' @importFrom glue glue
 #' @importFrom rlang .data !!! %||%
 #' @importFrom R6 R6Class
-#' @importFrom nemo Workflow Tool Config
+#' @importFrom nemo Workflow Tool Config Nextflow
 #' @keywords internal
 "_PACKAGE"
 

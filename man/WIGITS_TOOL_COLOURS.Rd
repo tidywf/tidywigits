@@ -5,7 +5,7 @@
 \alias{WIGITS_TOOL_COLOURS}
 \title{WiGiTS Tool Colours}
 \format{
-An object of class \code{character} of length 20.
+An object of class \code{character} of length 21.
 }
 \usage{
 WIGITS_TOOL_COLOURS

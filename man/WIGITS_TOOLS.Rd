@@ -5,7 +5,7 @@
 \alias{WIGITS_TOOLS}
 \title{WiGiTS Tools Supported}
 \format{
-An object of class \code{list} of length 20.
+An object of class \code{list} of length 21.
 }
 \usage{
 WIGITS_TOOLS

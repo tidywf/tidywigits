@@ -9,10 +9,21 @@ read `tidywf/docs/r-pkg/schema.md` (schema.yaml/ftype/Config) and
 schema or tool work. This file covers the tidywigits-specific architecture and
 conventions.
 
-Tools in scope (20, registered in `WIGITS_TOOLS`, `R/Wigits.R`): Alignments,
+Tools in scope (21, registered in `WIGITS_TOOLS`, `R/Wigits.R`): Alignments,
 Amber, Bamtools, Chord, Cider, Cobalt, Cuppa, Esvee, Isofox, Lilac, Linx, Neo,
-Peach, Purple, Qsee, Sage, Sigs, Teal, Virusbreakend, Virusinterpreter. samtools
-flagstats has no tool of its own --- `Bamtools` parses it (`flagstats` table).
+Peach, Purple, Qsee, Sage, Sigs, Teal, Virusbreakend, Virusinterpreter, plus
+`nemo::Nextflow`. samtools flagstats has no tool of its own --- `Bamtools`
+parses it (`flagstats` table).
+
+`Nextflow` is defined in nemo (schema in nemo's `inst/config/tools/nextflow/`),
+not here: it tidies the oncoanalyser run's `pipeline_info/` (execution report →
+`nextflow_trace` + `nextflow_summary`, `params_*.json` → `nextflow_params`,
+`software_versions.yml` → `nextflow_versions`). Run-scoped, no sample ID in the
+table names; tie them to the run with `--input_id`. Needs a nemo version that
+exports `Nextflow` --- tidywigits won't load against older nemo. No fixtures
+here; they live in nemo's `inst/extdata/nextflow/`. A tidywigits `Oncoanalyser`
+subclass (own schema via `initialize(name, pkg)`) is the route for
+oncoanalyser-specific extras.
 
 Fixtures cover oncoanalyser v3 (`latest`); older tool versions are kept as
 `inst/extdata/oa/<tool>/<version>/` subdirs with version-tagged schema columns.
