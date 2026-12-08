@@ -18,8 +18,9 @@ use("nemo", "nemo_schema_reactable")
 ```{r}
 #| label: reactable
 
+# nextflow's schema lives in nemo: see nemo's Schema Table article
 nemo_schema_reactable(
-  names(WIGITS_TOOLS),
+  setdiff(names(WIGITS_TOOLS), "nextflow"),
   pkg = "tidywigits",
   tool_colours = WIGITS_TOOL_COLOURS
 )
