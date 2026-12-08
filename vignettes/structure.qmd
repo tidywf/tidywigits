@@ -20,7 +20,8 @@ tool's `schema.yaml` and written as `<prefix>_<tool>_<output>`:
 #| echo: false
 
 use("tidywigits", "WIGITS_TOOLS")
-names(WIGITS_TOOLS) |>
+# nextflow's schema lives in nemo
+setdiff(names(WIGITS_TOOLS), "nextflow") |>
   purrr::map(\(tool) {
     nemo::Config$new(tool, pkg = "tidywigits")$get_outputs() |>
       dplyr::mutate(tool = tool, .before = 1)
