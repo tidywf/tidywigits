@@ -18,10 +18,11 @@ use("nemo", "nemo_schema_reactable")
 ```{r}
 #| label: reactable
 
-# nextflow's schema lives in nemo: see nemo's Schema Table article
+tools <- names(WIGITS_TOOLS)
 nemo_schema_reactable(
-  setdiff(names(WIGITS_TOOLS), "nextflow"),
-  pkg = "tidywigits",
+  tools,
+  # nextflow's schema lives in nemo
+  pkg = ifelse(tools == "nextflow", "nemo", "tidywigits"),
   tool_colours = WIGITS_TOOL_COLOURS
 )
 ```
