@@ -43,6 +43,7 @@ Oncoanalyser:
   Oncoanalyser run's `pipeline_info/` (execution report, `params_*.json`,
   `software_versions.yml`) is tidied into `nextflow_trace`, `nextflow_summary`,
   `nextflow_params` and `nextflow_versions`, and synced by `s3sync()`.
+- Vignettes: `nextflow` added to the Schema Table and the fan-out table.
 
 ## v0.2.3 (2026-11-19)
 
