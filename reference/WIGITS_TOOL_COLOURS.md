@@ -12,4 +12,4 @@ WIGITS_TOOL_COLOURS
 
 ## Format
 
-An object of class `character` of length 20.
+An object of class `character` of length 21.

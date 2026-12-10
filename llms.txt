@@ -155,11 +155,13 @@ dir_tree(indir_w, invert = TRUE, glob = "*.dvc")
 │   ├── sample1.bam_metric.gene_coverage.tsv
 │   ├── sample1.bam_metric.partition_stats.tsv
 │   ├── sample1.bam_metric.summary.tsv
-│   └── v1.4.2
-│       ├── sample1.bam_metric.exon_medians.tsv
-│       ├── sample1.bam_metric.gene_coverage.tsv
-│       ├── sample1.bam_metric.summary.tsv
-│       └── sample1.wgsmetrics
+│   ├── v1.4.2
+│   │   ├── sample1.bam_metric.exon_medians.tsv
+│   │   ├── sample1.bam_metric.gene_coverage.tsv
+│   │   ├── sample1.bam_metric.summary.tsv
+│   │   └── sample1.wgsmetrics
+│   └── v1.5
+│       └── sample1.bam_metric.summary.tsv
 ├── chord
 │   ├── sample1.chord.mutation_contexts.tsv
 │   └── sample1.chord.prediction.tsv
@@ -167,8 +169,11 @@ dir_tree(indir_w, invert = TRUE, glob = "*.dvc")
 │   ├── sample1.cider.alignment_match.tsv.gz
 │   ├── sample1.cider.locus_stats.tsv
 │   ├── sample1.cider.vdj.tsv.gz
-│   └── v1.0.0
-│       ├── sample1.cider.blastn_match.tsv.gz
+│   ├── v1.0.0
+│   │   ├── sample1.cider.blastn_match.tsv.gz
+│   │   └── sample1.cider.vdj.tsv.gz
+│   └── v1.1
+│       ├── sample1.cider.alignment_match.tsv.gz
 │       └── sample1.cider.vdj.tsv.gz
 ├── cobalt
 │   ├── cobalt.version
@@ -248,7 +253,8 @@ dir_tree(indir_w, invert = TRUE, glob = "*.dvc")
 │   ├── v1.25
 │   │   ├── germline_ann
 │   │   │   ├── linx.version
-│   │   │   └── sample1.linx.germline.breakend.tsv
+│   │   │   ├── sample1.linx.germline.breakend.tsv
+│   │   │   └── sample1.linx.germline.disruption.tsv
 │   │   └── somatic_ann
 │   │       ├── linx.version
 │   │       ├── sample1.linx.breakend.tsv
@@ -327,7 +333,9 @@ dir_tree(indir_w, invert = TRUE, glob = "*.dvc")
 ├── virusbreakend
 │   └── sample1.virusbreakend.vcf.summary.tsv
 └── virusinterpreter
-    └── sample1.virus.annotated.tsv
+    ├── sample1.virus.annotated.tsv
+    └── v1.4
+        └── sample1.virus.annotated.tsv
 ```
 
 Parquet:
@@ -350,13 +358,13 @@ res # shows summary of Wigits object
 #> |:-------------|:-------------------------------------------------------------------------|
 #> |name          |Wigits                                                                    |
 #> |path          |/home/runner/miniconda3/envs/bump_env/lib/R/library/tidywigits/extdata/oa |
-#> |ntools        |20                                                                        |
-#> |files_total   |306                                                                       |
-#> |files_matched |152                                                                       |
+#> |ntools        |21                                                                        |
+#> |files_total   |316                                                                       |
+#> |files_matched |157                                                                       |
 #> |tidied        |true                                                                      |
 #> |written       |true                                                                      |
 list.files(outdir_w, pattern = "\\.parquet$") |> str()
-#>  chr [1:163] "metadata.parquet" "sample1_2_alignments_dupfreq.parquet" ...
+#>  chr [1:169] "metadata.parquet" "sample1_2_alignments_dupfreq.parquet" ...
 ```
 
 PostgreSQL:
@@ -397,7 +405,7 @@ From GitHub:
 
 install.packages("remotes")
 remotes::install_github("tidywf/tidywigits") # latest main commit
-remotes::install_github("tidywf/tidywigits@v0.2.3") # specific version
+remotes::install_github("tidywf/tidywigits@v0.2.4") # specific version
 ```
 
 - conda: <https://anaconda.org/tidywf/r-tidywigits>
@@ -416,28 +424,28 @@ export PATH="${tw_cli}:${PATH}"
 
 ``` R
 $ tidywigits.R --version
-tidywigits 0.2.3
+tidywigits 0.2.4
 
 #-----------------------------------#
 $ tidywigits.R --help
-usage: tidywigits.R [-h] [-v] {tidy,list,sync} ...
+usage: tidywigits.R [-h] [-v] {tidy,list,s3sync} ...
 
 ✨ WiGiTS Output Tidying ✨
 
 positional arguments:
-  {tidy,list,sync}  sub-command help
-    tidy            Tidy Workflow Outputs
-    list            List Parsable Workflow Outputs
-    sync            Sync Parsable Workflow Outputs From AWS S3
+  {tidy,list,s3sync}  sub-command help
+    tidy              Tidy Workflow Outputs
+    list              List Parsable Workflow Outputs
+    s3sync            Sync Parsable Workflow Outputs From AWS S3
 
 options:
-  -h, --help        show this help message and exit
-  -v, --version     show program's version number and exit
+  -h, --help          show this help message and exit
+  -v, --version       show program's version number and exit
 '
 #-----------------------------------#
 #------- Tidy ----------------------#
 $ tidywigits.R tidy --help
-usage: tidywigits.R tidy [-h] -d IN_DIR [-o OUTPUT_DIR] [-f FORMAT]
+usage: tidywigits.R tidy [-h] -d INPUT_DIR [-o OUTPUT_DIR] [-f FORMAT]
                          [--input_id INPUT_ID] [--output_id OUTPUT_ID |
                          --ulid] [--dbname DBNAME] [--dbuser DBUSER]
                          [--dbhost DBHOST] [--dbport DBPORT]
@@ -446,7 +454,8 @@ usage: tidywigits.R tidy [-h] -d IN_DIR [-o OUTPUT_DIR] [-f FORMAT]
 
 options:
   -h, --help            show this help message and exit
-  -d, --in_dir IN_DIR   Input directory.
+  -d, --input_dir INPUT_DIR
+                        Input directory.
   -o, --output_dir OUTPUT_DIR
                         Output directory.
   -f, --format FORMAT   Format of output [def: parquet] (parquet, db, tsv,
@@ -469,20 +478,36 @@ options:
 #-----------------------------------#
 #------- List ----------------------#
 $ tidywigits.R list --help
-usage: tidywigits.R list [-h] -d IN_DIR [-f FORMAT] [-m MAX] [-q]
+usage: tidywigits.R list [-h] -d INPUT_DIR [-f FORMAT] [-m MAX] [-q]
 
 options:
-  -h, --help           show this help message and exit
-  -d, --in_dir IN_DIR  Input directory.
-  -f, --format FORMAT  Format of list output [def: pretty] (tsv, pretty)
-  -m, --max MAX        Max rows to show.
-  -q, --quiet          Shush all the logs.
+  -h, --help            show this help message and exit
+  -d, --input_dir INPUT_DIR
+                        Input directory.
+  -f, --format FORMAT   Format of list output [def: pretty] (tsv, pretty)
+  -m, --max MAX         Max rows to show.
+  -q, --quiet           Shush all the logs.
 
 #-----------------------------------#
 #------- Sync ----------------------#
 $ tidywigits.R s3sync --help
-usage: tidywigits.R [-h] [-v] {tidy,list,sync} ...
-tidywigits.R: error: argument subparser_name: invalid choice: 's3sync', maybe you meant 'sync'? (choose from 'tidy', 'list', 'sync')
+usage: tidywigits.R s3sync [-h] -s SRC -d DEST [--exclude EXCLUDE]
+                           [--include INCLUDE] [--dryrun] [--show_patterns]
+                           [-q] [--verbose]
+
+options:
+  -h, --help         show this help message and exit
+  -s, --src SRC      S3 source path.
+  -d, --dest DEST    Local destination directory.
+  --exclude EXCLUDE  Extra glob to exclude, on top of the workflow's patterns.
+                     Repeatable.
+  --include INCLUDE  Extra glob to include, on top of the workflow's patterns.
+                     Wins over any exclude. Repeatable.
+  --dryrun           Show what would be synced, without syncing.
+  --show_patterns    Print the include/exclude patterns and exit.
+  -q, --quiet        Shush all the logs.
+  --verbose          Show aws s3 sync's per-file output (default: errors and
+                     warnings only).
 ```
 
 # Package index

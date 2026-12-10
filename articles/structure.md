@@ -18,4 +18,5 @@ their tool’s `schema.yaml` and written as `<prefix>_<tool>_<output>`:
 | bamtools | `exoncvg`    | `exoncvgmain`, `exoncvgperc`                        |
 | bamtools | `genecvg`    | `genecvgmain`, `genecvgcvg`                         |
 | cobalt   | `gcmed`      | `gcmedmain`, `gcmedbuckets`                         |
+| nextflow | `report`     | `trace`, `summary`, `run`                           |
 | sage     | `genecvg`    | `genecvgmain`, `genecvgcvg`                         |

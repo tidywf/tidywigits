@@ -58,7 +58,8 @@ id <- paste0(tool, "_run1")
 obj <- cls$new(indir)
 obj$run(output_dir = odir, format = "parquet", input_id = id)
 (lf <- list.files(odir, pattern = paste0(tool, "_.*parquet"), full.names = FALSE))
-#> [1] "sample1_2_cider_vdj.parquet"      "sample1_cider_alignmatch.parquet"
-#> [3] "sample1_cider_blastn.parquet"     "sample1_cider_locusstats.parquet"
-#> [5] "sample1_cider_vdj.parquet"       
+#> [1] "sample1_2_cider_alignmatch.parquet" "sample1_2_cider_vdj.parquet"       
+#> [3] "sample1_3_cider_vdj.parquet"        "sample1_cider_alignmatch.parquet"  
+#> [5] "sample1_cider_blastn.parquet"       "sample1_cider_locusstats.parquet"  
+#> [7] "sample1_cider_vdj.parquet"         
 ```

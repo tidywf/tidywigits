@@ -58,5 +58,6 @@ id <- paste0(tool, "_run1")
 obj <- cls$new(indir)
 obj$run(output_dir = odir, format = "parquet", input_id = id)
 (lf <- list.files(odir, pattern = paste0(tool, "_.*parquet"), full.names = FALSE))
-#> [1] "sample1_virusinterpreter_annotated.parquet"
+#> [1] "sample1_2_virusinterpreter_annotated.parquet"
+#> [2] "sample1_virusinterpreter_annotated.parquet"  
 ```

@@ -2,7 +2,8 @@
 
 Syncs parse-relevant WiGiTS outputs from `src` to `dest`. Include
 patterns come from the tool schema `glob`s (see
-`nemo::wf_s3sync_patterns()`), followed by the
+[`nemo::wf_s3sync_patterns()`](https://tidywf.github.io/nemo/reference/wf_s3sync_patterns.html)),
+followed by the
 [WIGITS_S3SYNC_EXCLUDE](https://tidywf.github.io/tidywigits/reference/WIGITS_S3SYNC_EXCLUDE.md)
 list.
 
@@ -29,8 +30,9 @@ s3sync(src, dest, pats = NULL, dryrun = FALSE)
   (`tibble()`)\
   Patterns tibble with `inex` ("in" or "ex") and `pat` (pattern)
   columns. If `NULL` and `workflow` is given, the workflow's
-  schema-derived patterns are used (see `wf_s3sync_patterns()`); if both
-  are `NULL`, everything is excluded.
+  schema-derived patterns are used (see
+  [`wf_s3sync_patterns()`](https://tidywf.github.io/nemo/reference/wf_s3sync_patterns.html));
+  if both are `NULL`, everything is excluded.
 
 - dryrun:
 

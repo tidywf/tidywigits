@@ -45,11 +45,13 @@ dir_tree(indir, invert = TRUE, glob = "*.dvc")
 #> │   ├── sample1.bam_metric.gene_coverage.tsv
 #> │   ├── sample1.bam_metric.partition_stats.tsv
 #> │   ├── sample1.bam_metric.summary.tsv
-#> │   └── v1.4.2
-#> │       ├── sample1.bam_metric.exon_medians.tsv
-#> │       ├── sample1.bam_metric.gene_coverage.tsv
-#> │       ├── sample1.bam_metric.summary.tsv
-#> │       └── sample1.wgsmetrics
+#> │   ├── v1.4.2
+#> │   │   ├── sample1.bam_metric.exon_medians.tsv
+#> │   │   ├── sample1.bam_metric.gene_coverage.tsv
+#> │   │   ├── sample1.bam_metric.summary.tsv
+#> │   │   └── sample1.wgsmetrics
+#> │   └── v1.5
+#> │       └── sample1.bam_metric.summary.tsv
 #> ├── chord
 #> │   ├── sample1.chord.mutation_contexts.tsv
 #> │   └── sample1.chord.prediction.tsv
@@ -57,8 +59,11 @@ dir_tree(indir, invert = TRUE, glob = "*.dvc")
 #> │   ├── sample1.cider.alignment_match.tsv.gz
 #> │   ├── sample1.cider.locus_stats.tsv
 #> │   ├── sample1.cider.vdj.tsv.gz
-#> │   └── v1.0.0
-#> │       ├── sample1.cider.blastn_match.tsv.gz
+#> │   ├── v1.0.0
+#> │   │   ├── sample1.cider.blastn_match.tsv.gz
+#> │   │   └── sample1.cider.vdj.tsv.gz
+#> │   └── v1.1
+#> │       ├── sample1.cider.alignment_match.tsv.gz
 #> │       └── sample1.cider.vdj.tsv.gz
 #> ├── cobalt
 #> │   ├── cobalt.version
@@ -138,7 +143,8 @@ dir_tree(indir, invert = TRUE, glob = "*.dvc")
 #> │   ├── v1.25
 #> │   │   ├── germline_ann
 #> │   │   │   ├── linx.version
-#> │   │   │   └── sample1.linx.germline.breakend.tsv
+#> │   │   │   ├── sample1.linx.germline.breakend.tsv
+#> │   │   │   └── sample1.linx.germline.disruption.tsv
 #> │   │   └── somatic_ann
 #> │   │       ├── linx.version
 #> │   │       ├── sample1.linx.breakend.tsv
@@ -217,7 +223,9 @@ dir_tree(indir, invert = TRUE, glob = "*.dvc")
 #> ├── virusbreakend
 #> │   └── sample1.virusbreakend.vcf.summary.tsv
 #> └── virusinterpreter
-#>     └── sample1.virus.annotated.tsv
+#>     ├── sample1.virus.annotated.tsv
+#>     └── v1.4
+#>         └── sample1.virus.annotated.tsv
 ```
 
 ## Output - Single Tool
@@ -300,7 +308,7 @@ w$run(
   format = "parquet"
 )
 list.files(outdir_w, pattern = "\\.parquet$") |> sort() |> str()
-#>  chr [1:163] "metadata.parquet" "sample1_2_alignments_dupfreq.parquet" ...
+#>  chr [1:169] "metadata.parquet" "sample1_2_alignments_dupfreq.parquet" ...
 ```
 
 ## ID columns
@@ -348,7 +356,7 @@ read_parquet(file.path(outdir_w, "metadata.parquet")) |> str()
 #>  $ input_dirs  : list<character> [1:1] 
 #>   ..$ : chr "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa"
 #>   ..@ ptype: chr(0) 
-#>  $ output_dir  : chr "/tmp/Rtmpp8WmwG/qs_wigits"
+#>  $ output_dir  : chr "/tmp/Rtmpforfxp/qs_wigits"
 #>  $ pkg_versions: list<
 #>   tbl_df<
 #>     name   : character
@@ -357,7 +365,7 @@ read_parquet(file.path(outdir_w, "metadata.parquet")) |> str()
 #> > [1:1] 
 #>   ..$ : tibble [2 × 2] (S3: tbl_df/tbl/data.frame)
 #>   .. ..$ name   : chr [1:2] "nemo" "tidywigits"
-#>   .. ..$ version: chr [1:2] "0.2.0.9000" "0.2.3"
+#>   .. ..$ version: chr [1:2] "0.2.5" "0.2.4"
 #>   ..@ ptype: tibble [0 × 2] (S3: tbl_df/tbl/data.frame)
 #>   .. ..$ name   : chr(0) 
 #>   .. ..$ version: chr(0) 
@@ -369,11 +377,11 @@ read_parquet(file.path(outdir_w, "metadata.parquet")) |> str()
 #>     fin   : character
 #>   >
 #> > [1:1] 
-#>   ..$ : tibble [162 × 4] (S3: tbl_df/tbl/data.frame)
-#>   .. ..$ tbl   : chr [1:162] "alignments_dupfreq" "alignments_markdup" "alignments_bqrtsv" "alignments_dupfreq" ...
-#>   .. ..$ prefix: chr [1:162] "sample1" "sample1" "sample1" "sample1_2" ...
-#>   .. ..$ fout  : chr [1:162] "sample1_alignments_dupfreq.parquet" "sample1_alignments_markdup.parquet" "sample1_alignments_bqrtsv.parquet" "sample1_2_alignments_dupfreq.parquet" ...
-#>   .. ..$ fin   : chr [1:162] "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.duplicate_freq.tsv" "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.md.metrics" "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.redux.bqr.tsv" "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.redux.duplicate_freq.tsv" ...
+#>   ..$ : tibble [168 × 4] (S3: tbl_df/tbl/data.frame)
+#>   .. ..$ tbl   : chr [1:168] "alignments_dupfreq" "alignments_markdup" "alignments_bqrtsv" "alignments_dupfreq" ...
+#>   .. ..$ prefix: chr [1:168] "sample1" "sample1" "sample1" "sample1_2" ...
+#>   .. ..$ fout  : chr [1:168] "sample1_alignments_dupfreq.parquet" "sample1_alignments_markdup.parquet" "sample1_alignments_bqrtsv.parquet" "sample1_2_alignments_dupfreq.parquet" ...
+#>   .. ..$ fin   : chr [1:168] "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.duplicate_freq.tsv" "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.md.metrics" "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.redux.bqr.tsv" "/home/runner/miniconda3/envs/pkgdown_env/lib/R/library/tidywigits/extdata/oa/alignments/sample1.redux.duplicate_freq.tsv" ...
 #>   ..@ ptype: tibble [0 × 4] (S3: tbl_df/tbl/data.frame)
 #>   .. ..$ tbl   : chr(0) 
 #>   .. ..$ prefix: chr(0) 
