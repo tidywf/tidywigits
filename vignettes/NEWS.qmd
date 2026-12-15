@@ -21,7 +21,9 @@ child1 <- system.file(
 #| label: child-news
 ```
 
-## dev
+## v0.2.5 (2026-12-XX)
+
+- Purple: handle older v2.51 layouts
 
 ## v0.2.4 (2026-12-10)
 

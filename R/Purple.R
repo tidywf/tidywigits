@@ -11,7 +11,7 @@
 #' obj$run(output_dir = odir, format = "parquet", input_id = id)
 #' (lf <- list.files(odir, pattern = paste0(tool, "_.*parquet"), full.names = FALSE))
 #' @testexamples
-#' expect_equal(length(lf), 20)
+#' expect_equal(length(lf), 23)
 #' pur <- nemo::read_parquet_grep(odir, lf, "^sample1_purple_puritytsv")
 #' expect_named(pur, c("input_id", "purity", "norm_factor", "fit_score", "diploid_proportion",
 #'   "ploidy", "gender", "status", "polyclonal_proportion", "purity_min", "purity_max",
@@ -24,17 +24,27 @@
 #'   "purity", "gender_amber", "gender_cobalt", "deleted_genes", "contamination",
 #'   "germline_aberrations", "mean_depth_amber", "loh_percent", "tinc_level"))
 #' expect_equal(nrow(qc), 1L)
-#' # v4.0 (no tinc), v4.2 (tinc + chimerism), v4.4 (tinc, chimerism dropped)
+#' # v2.53 (no amber depth/loh), v4.0 (no tinc), v4.2 (tinc + chimerism), v4.4 (tinc, chimerism dropped)
 #' qcs <- lapply(grep("purple_qc", lf, value = TRUE),
 #'   function(f) names(arrow::read_parquet(file.path(odir, f))))
-#' expect_equal(length(qcs), 3)
+#' expect_equal(length(qcs), 4)
+#' expect_equal(sum(vapply(qcs, function(n) !("mean_depth_amber" %in% n), logical(1))), 1L)
 #' expect_equal(sum(vapply(qcs, function(n) "chimerism_percent" %in% n, logical(1))), 1L)
 #' expect_equal(sum(vapply(qcs, function(n) "tinc_level" %in% n, logical(1))), 2L)
 #' cnvs <- lapply(grep("purple_cnvgenetsv", lf, value = TRUE),
 #'   function(f) names(arrow::read_parquet(file.path(odir, f))))
-#' expect_equal(length(cnvs), 3)
+#' expect_equal(length(cnvs), 4)
+#' expect_equal(sum(vapply(cnvs, function(n) "transcript_version" %in% n, logical(1))), 1L)
 #' expect_true(any(vapply(cnvs, function(n) "driver_type" %in% n, logical(1))))
 #' expect_true(any(vapply(cnvs, function(n) !("gc_content" %in% n), logical(1))))
+#' # v3.3 purity: has version, no run_mode/targeted
+#' purs <- lapply(grep("purple_puritytsv", lf, value = TRUE),
+#'   function(f) arrow::read_parquet(file.path(odir, f)))
+#' expect_equal(length(purs), 2)
+#' pur_old <- Filter(function(d) "version" %in% names(d), purs)
+#' expect_equal(length(pur_old), 1)
+#' expect_equal(pur_old[[1]]$version, "2.51")
+#' expect_false(any(c("run_mode", "targeted") %in% names(pur_old[[1]])))
 #' gad <- nemo::read_parquet_grep(odir, lf, "purple_germampdel")
 #' expect_true(all(c("transcript", "is_partial", "reported_status") %in% names(gad)))
 #' car <- nemo::read_parquet_grep(odir, lf, "purple_chromarm")

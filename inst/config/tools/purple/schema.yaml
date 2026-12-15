@@ -5,46 +5,68 @@ tables:
     glob: ["*.purple.cnv.gene.tsv"]
     ftype: 'tsv'
     columns:
+      # v3.1: checked v2.51-v3.1; transcriptVersion dropped in v3.2 (hmftools
+      # 2aaf20c935, 2021-07-02), along with unused and the germline columns.
       - raw: 'chromosome'
         tidy: 'chrom'
         type: 'char'
         description: 'chromosome of gene'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'start'
         tidy: 'start'
         type: 'float'
         description: 'start location of gene transcript'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'end'
         tidy: 'end'
         type: 'float'
         description: 'end location of gene transcript'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'gene'
         tidy: 'gene'
         type: 'char'
         description: 'name of gene as per Ensembl and HGNC'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minCopyNumber'
         tidy: 'cn_min'
         type: 'float'
         description: 'minimum cn found in the gene exons'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'maxCopyNumber'
         tidy: 'cn_max'
         type: 'float'
         description: 'maximum cn found in the gene exons'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
+      - raw: 'unused'
+        tidy: 'unused'
+        type: 'char'
+        description: 'unused, always 0'
+        versions: ['v3.1']
       - raw: 'somaticRegions'
         tidy: 'somatic_regions'
         type: 'float'
         description: 'count of somatic cn regions this gene spans'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
+      - raw: 'germlineHomDeletionRegions'
+        tidy: 'germline_hom_deletion_regions'
+        type: 'float'
+        description: 'number of regions spanned by this gene that are homozygously deleted in the germline'
+        versions: ['v3.1']
+      - raw: 'germlineHetToHomDeletionRegions'
+        tidy: 'germline_het_to_hom_deletion_regions'
+        type: 'float'
+        description: 'number of regions spanned by this gene that are heterozygously deleted in the germline and homozygously deleted in the tumor'
+        versions: ['v3.1']
       - raw: 'transcriptId'
         tidy: 'transcript_id'
         type: 'char'
         description: 'ensembl transcript ID'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
+      - raw: 'transcriptVersion'
+        tidy: 'transcript_version'
+        type: 'char'
+        description: 'ensembl transcript version'
+        versions: ['v3.1']
       - raw: 'isCanonical'
         tidy: 'is_canonical'
         type: 'char'
@@ -54,42 +76,42 @@ tables:
         tidy: 'chrom_band'
         type: 'char'
         description: 'chromosome band of the gene'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minRegions'
         tidy: 'regions_min'
         type: 'float'
         description: 'number of somatic regions inside the gene that share the min cn'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minRegionStart'
         tidy: 'start_region_min'
         type: 'float'
         description: 'start base of the cn region overlapping the gene with the minimum cn'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minRegionEnd'
         tidy: 'end_region_min'
         type: 'float'
         description: 'end base of the cn region overlapping the gene with the minimum cn'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minRegionStartSupport'
         tidy: 'start_region_min_support'
         type: 'char'
         description: 'start support of the cn region overlapping the gene with the minimum cn'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minRegionEndSupport'
         tidy: 'end_region_min_support'
         type: 'char'
         description: 'end support of the cn region overlapping the gene with the minimum cn'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minRegionMethod'
         tidy: 'region_min_method'
         type: 'char'
         description: 'method used to determine cn of the cn region overlapping the gene with the minimum cn'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'minMinorAlleleCopyNumber'
         tidy: 'cn_minor_allele_min'
         type: 'float'
         description: 'minimum allele cn found over the gene exons - useful for identifying LOH events'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v3.1', 'v4.0', 'v4.2', 'latest']
       - raw: 'relativeMinCopyNumber'
         tidy: 'cn_min_relative'
         type: 'float'
@@ -557,121 +579,128 @@ tables:
     glob: ["*.purple.purity.tsv"]
     ftype: 'tsv'
     columns:
+      # v3.3: checked v2.51-v3.3; runMode/targeted added in v3.4 (hmftools
+      # e22f6b86c1, 2022-03-22).
       - raw: 'purity'
         tidy: 'purity'
         type: 'float'
         description: 'purity of tumor in the sample'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'normFactor'
         tidy: 'norm_factor'
         type: 'float'
         description: 'internal factor to convert tumor ratio to cn'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'score'
         tidy: 'fit_score'
         type: 'float'
         description: 'score of fit (lower is better)'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'diploidProportion'
         tidy: 'diploid_proportion'
         type: 'float'
         description: 'proportion of cn regions that have 1 (+- 0.2) minor and major allele'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'ploidy'
         tidy: 'ploidy'
         type: 'float'
         description: 'average ploidy of the tumor sample after adjusting for purity'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'gender'
         tidy: 'gender'
         type: 'char'
         description: 'one of male or female'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'status'
         tidy: 'status'
         type: 'char'
         description: 'either pass or one or more warning or fail status'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'polyclonalProportion'
         tidy: 'polyclonal_proportion'
         type: 'float'
         description: 'proportion of copy number regions that are more than 0.25 from a whole cn'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'minPurity'
         tidy: 'purity_min'
         type: 'float'
         description: 'minimum purity with score within 10% of best'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'maxPurity'
         tidy: 'purity_max'
         type: 'float'
         description: 'maximum purity with score within 10% of best'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'minPloidy'
         tidy: 'ploidy_min'
         type: 'float'
         description: 'minimum ploidy with score within 10% of best'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'maxPloidy'
         tidy: 'ploidy_max'
         type: 'float'
         description: 'maximum ploidy with score within 10% of best'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'minDiploidProportion'
         tidy: 'diploid_proportion_min'
         type: 'float'
         description: 'min estimation for diploid proportion'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'maxDiploidProportion'
         tidy: 'diploid_proportion_max'
         type: 'float'
         description: 'max estimation for diploid proportion'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
+      - raw: 'version'
+        tidy: 'version'
+        type: 'char'
+        description: 'PURPLE version'
+        versions: ['v3.3']
       - raw: 'somaticPenalty'
         tidy: 'somatic_penalty'
         type: 'float'
         description: 'penalty from somatic variants with implied variant cn that are inconsistent with the minor and major allele cn'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'wholeGenomeDuplication'
         tidy: 'whole_genome_duplication'
         type: 'char'
         description: 'true if more than 10 autosomes have major allele cn > 1.5'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'msIndelsPerMb'
         tidy: 'ms_indels_per_mb'
         type: 'float'
         description: 'microsatellite indels per mega base'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'msStatus'
         tidy: 'ms_status'
         type: 'char'
         description: 'microsatellite status (msi, mss or unknown if somatic variants not supplied)'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'tml'
         tidy: 'tml'
         type: 'float'
         description: 'tumor mutational load (# of missense variants in sample)'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'tmlStatus'
         tidy: 'tml_status'
         type: 'char'
         description: 'tumor mutational load status (high, low or unknown if somatic variants not supplied)'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'tmbPerMb'
         tidy: 'tmb_per_mb'
         type: 'float'
         description: 'tumor mutational burden (#passing variants per Mb) per mega base'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'tmbStatus'
         tidy: 'tmb_status'
         type: 'char'
         description: 'tumor mutational burden status (high, low or unknown if somatic variants not supplied)'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'svTumorMutationalBurden'
         tidy: 'tmb_sv'
         type: 'float'
         description: 'total number of non inferred, non single passing structural variants detected in sample'
-        versions: ['latest']
+        versions: ['v3.3', 'latest']
       - raw: 'runMode'
         tidy: 'run_mode'
         type: 'char'
@@ -688,56 +717,58 @@ tables:
     glob: ["*.purple.qc"]
     ftype: 'tsv-keyvalue'
     columns:
+      # v2.53: checked v2.51-v2.53; AmberMeanDepth added in v3.0 (hmftools
+      # ec022f4d0f, 2021-04-22).
       - raw: 'QCStatus'
         tidy: 'qc_status'
         type: 'char'
         description: 'QC status'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'Method'
         tidy: 'method'
         type: 'char'
         description: 'method used to determine the cn of the region (NORMAL, HIGHLY_DIPLOID, SOMATIC or NO_TUMOR)'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'CopyNumberSegments'
         tidy: 'cn_segments'
         type: 'int'
         description: 'total number of cn segments in sample'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'UnsupportedCopyNumberSegments'
         tidy: 'cn_segments_unsupported'
         type: 'int'
         description: 'count of cn segments with no SV support on either side'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'Purity'
         tidy: 'purity'
         type: 'float'
         description: 'purity of tumor in the sample'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'AmberGender'
         tidy: 'gender_amber'
         type: 'char'
         description: 'gender from amber data'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'CobaltGender'
         tidy: 'gender_cobalt'
         type: 'char'
         description: 'gender from cobalt data'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'DeletedGenes'
         tidy: 'deleted_genes'
         type: 'int'
         description: 'number of genes with cn < 0.5'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'Contamination'
         tidy: 'contamination'
         type: 'float'
         description: 'rate of contamination in tumor sample as determined by Amber'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'GermlineAberrations'
         tidy: 'germline_aberrations'
         type: 'char'
         description: 'any germline chromosomal aberrations detected (KLINEFELTER, TRISOMY_X, TRISOMY_21, TRISOMY_13, TRISOMY_18, TRISOMY_15, XYY, MOSAIC_X)'
-        versions: ['v4.0', 'v4.2', 'latest']
+        versions: ['v2.53', 'v4.0', 'v4.2', 'latest']
       - raw: 'AmberMeanDepth'
         tidy: 'mean_depth_amber'
         type: 'float'
